@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "policy": {
+    "delivery": "test-gated-branch-and-pull-request",
+    "auto_merge": false,
+    "force_push": false,
+    "protected_branch_bypass": false,
+    "require_explicit_source_mapping": true,
+    "require_nonempty_test_commands": true
+  },
+  "projects": [
+    {
+      "id": "lmlm-aura",
+      "repository": "auraecosystem/lmlm",
+      "account": "auraecosystem",
+      "base_branch": "main",
+      "source_path": null,
+      "target_path": ".",
+      "test_commands": [],
+      "enabled": false,
+      "verification": "repository metadata and README inspected; push permission confirmed; source mapping and tests not yet configured"
+    },
+    {
+      "id": "fadaka-blockchain",
+      "repository": "auraecosystem/Fadaka-blockchain",
+      "account": "auraecosystem",
+      "base_branch": "main",
+      "source_path": null,
+      "target_path": ".",
+      "test_commands": [],
+      "enabled": false,
+      "verification": "repository metadata and README inspected; push permission confirmed; source mapping and tests not yet configured"
+    },
+    {
+      "id": "omniskele-ai",
+      "repository": "web4hub/OmniSkel-AI",
+      "account": "web4hub",
+      "base_branch": "main",
+      "source_path": null,
+      "target_path": ".",
+      "test_commands": [],
+      "enabled": false,
+      "verification": "repository listed by linked account; repository contents and write access not verified"
+    },
+    {
+      "id": "lmlm-web4hub",
+      "repository": "web4hub/Lmlm",
+      "account": "web4hub",
+      "base_branch": "main",
+      "source_path": null,
+      "target_path": ".",
+      "test_commands": [],
+      "enabled": false,
+      "verification": "repository listed by linked account; repository contents and write access not verified"
+    },
+    {
+      "id": "neomindmodel",
+      "repository": "web4hub/Neomindmodel",
+      "account": "web4hub",
+      "base_branch": "main",
+      "source_path": null,
+      "target_path": ".",
+      "test_commands": [],
+      "enabled": false,
+      "verification": "repository listed by linked account; repository contents and write access not verified"
+    },
+    {
+      "id": "voltron",
+      "repository": "web4hub/Voltron",
+      "account": "web4hub",
+      "base_branch": "main",
+      "source_path": null,
+      "target_path": ".",
+      "test_commands": [],
+      "enabled": false,
+      "verification": "repository listed by linked account; repository contents and write access not verified"
+    },
+    {
+      "id": "auraxlsl",
+      "repository": "web4hub/Auraxlsl",
+      "account": "web4hub",
+      "base_branch": "main",
+      "source_path": null,
+      "target_path": ".",
+      "test_commands": [],
+      "enabled": false,
+      "verification": "repository listed by linked account; repository contents and write access not verified"
+    }
+  ]
+}
