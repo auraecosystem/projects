@@ -1,0 +1,69 @@
+name: Project delivery dispatcher
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "automation/**" ]
+    paths:
+      - "registry/projects.json"
+      - "scripts/dispatch.py"
+      - ".github/workflows/dispatcher.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: project-delivery-dispatcher
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate registry and dispatcher syntax
+        run: |
+          python -m json.tool registry/projects.json >/dev/null
+          python -m py_compile scripts/dispatch.py
+      - name: Validate registry safety policy
+        run: |
+          python - <<'PY'
+          import json
+          data = json.load(open("registry/projects.json"))
+          policy = data["policy"]
+          assert policy["auto_merge"] is False
+          assert policy["force_push"] is False
+          assert policy["protected_branch_bypass"] is False
+          seen = set()
+          for item in data["projects"]:
+              assert item["repository"] not in seen, item["repository"]
+              seen.add(item["repository"])
+              if item["enabled"]:
+                  assert item.get("source_path")
+                  assert item.get("test_commands")
+          print(f"Validated {len(data['projects'])} registry entries")
+          PY
+  deliver:
+    needs: validate
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    environment: project-delivery
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Git
+        run: git --version
+      - name: Run test-gated dispatcher
+        env:
+          PROJECT_DISPATCH_TOKEN: ${{ secrets.PROJECT_DISPATCH_TOKEN }}
+        run: |
+          test -n "$PROJECT_DISPATCH_TOKEN" || {
+            echo "::error::Configure PROJECT_DISPATCH_TOKEN in the project-delivery environment."
+            exit 1
+          }
+          python scripts/dispatch.py
