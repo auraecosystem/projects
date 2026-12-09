@@ -72,8 +72,7 @@ def deliver(project):
             print(f"{repo}: no changes; skipped")
             return
         run(["git", "commit", "-m", f"chore(delivery): sync {project['id']}"], cwd=work)
-        run(["git", "-c", "http.extraheader=AUTHORIZATION: basic " + auth,
-             "push", "origin", branch], cwd=work, env=git_env)
+        run(["git", "push", "origin", branch], cwd=work, env=git_env)
     try:
         pr = api("POST", f"/repos/{repo}/pulls", {
             "title": f"Automated delivery: {project['id']}",
