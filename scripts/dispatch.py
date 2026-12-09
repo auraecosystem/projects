@@ -38,7 +38,7 @@ def deliver(project):
         raise ValueError(f"{project['id']}: no test_commands; refusing untested delivery")
     repo = project["repository"]
     base = project["base_branch"]
-    branch = "automation/delivery-" + project["id"]
+    branch = "automation/delivery-" + project["id"] + "-" + os.environ.get("GITHUB_RUN_ID", "local")
     with tempfile.TemporaryDirectory(prefix="project-delivery-") as tmp:
         work = pathlib.Path(tmp) / "repo"
         auth = base64.b64encode(("x-access-token:" + TOKEN).encode()).decode()
