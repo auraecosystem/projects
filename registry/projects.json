@@ -18,7 +18,9 @@
       "target_path": ".",
       "test_commands": [],
       "enabled": false,
-      "verification": "repository metadata and README inspected; push permission confirmed; source mapping and tests not yet configured"
+      "workflow_files": [],
+      "branch_protection": "unverified_permission_403",
+      "verification": "Repository metadata, README and push permission verified; branch and workflow inventory not yet completed; branch-protection API returned 403; source mapping and tests unset."
     },
     {
       "id": "fadaka-blockchain",
@@ -29,7 +31,96 @@
       "target_path": ".",
       "test_commands": [],
       "enabled": false,
-      "verification": "repository metadata and README inspected; push permission confirmed; source mapping and tests not yet configured"
+      "workflow_files": [
+        "build‑and‑publish.yml",
+        "erc4337-preflight-tests.yml",
+        "jekyll-gh-pages.yml",
+        "static.yml",
+        "test.yml"
+      ],
+      "branch_protection": "unverified_permission_403",
+      "verification": "Metadata, default branch, branches, workflows and push permission verified; branch-protection API returned 403; source mapping and tests unset."
+    },
+    {
+      "id": "fadakabitcoin-qt",
+      "repository": "auraecosystem/Fadakabitcoin-qt",
+      "account": "auraecosystem",
+      "base_branch": "master",
+      "source_path": null,
+      "target_path": ".",
+      "test_commands": [],
+      "enabled": false,
+      "workflow_files": [
+        "ci.yml"
+      ],
+      "branch_protection": "unverified_permission_403",
+      "verification": "Metadata, default branch, branches, workflow inventory and push permission verified; branch-protection API returned 403; source mapping and tests unset."
+    },
+    {
+      "id": "web4-os",
+      "repository": "auraecosystem/web4-OS",
+      "account": "auraecosystem",
+      "base_branch": "QUBUHUB.org",
+      "source_path": null,
+      "target_path": ".",
+      "test_commands": [],
+      "enabled": false,
+      "workflow_files": [
+        ".e2e-run.yml",
+        "Microsoft-host.yml",
+        "autobuild.yml",
+        "deno.yml",
+        "docker-image.yml",
+        "generator-generic-ossf-slsa3-publish.yml",
+        "google.yml",
+        "ibm.yml",
+        "jekyll-docker.yml",
+        "jekyll-gh-pages.yml",
+        "jekyll.yml",
+        "jscrambler-code-integrity.yml",
+        "manual.yml",
+        "nextjs.yml",
+        "node.js.yml",
+        "nuxtjs.yml",
+        "octopusdeploy.yml",
+        "python-app.yaml",
+        "static.yml",
+        "summary.yml",
+        "test.yaml",
+        "update_readme .yml",
+        "webpack.yml"
+      ],
+      "branch_protection": "unverified_permission_403",
+      "verification": "Metadata, nonstandard default branch, branch inventory, workflows and push permission verified; branch-protection API returned 403; source mapping and tests unset."
+    },
+    {
+      "id": "auraxlsl-aura",
+      "repository": "auraecosystem/auraxlsl",
+      "account": "auraecosystem",
+      "base_branch": "main",
+      "source_path": null,
+      "target_path": ".",
+      "test_commands": [],
+      "enabled": false,
+      "workflow_files": [
+        "CI.yml",
+        "Test.yaml",
+        "generator-generic-ossf-slsa3-publish.yml",
+        "jekyll-gh-pages.yml",
+        "mdbook.yml",
+        "publish-module.yml",
+        "python-package-conda.yml",
+        "r.yml",
+        "static.yml",
+        "sync-ghes.yaml",
+        "tencent.yml",
+        "validate-data.yaml",
+        "validate-data.yml",
+        "validate_aura_workbook.yaml",
+        "webhook.yml"
+      ],
+      "branch_protection": "unverified_permission_403",
+      "verification": "Metadata, branches, workflow inventory and push permission verified; branch-protection API returned 403; source mapping and tests unset."
     },
     {
       "id": "omniskele-ai",
@@ -40,7 +131,12 @@
       "target_path": ".",
       "test_commands": [],
       "enabled": false,
-      "verification": "repository listed by linked account; repository contents and write access not verified"
+      "workflow_files": [
+        "jekyll-docker.yml",
+        "static.yml"
+      ],
+      "branch_protection": "unverified_permission_403",
+      "verification": "Metadata, branches, workflows and push permission verified using web4hub connection; branch-protection API returned 403; source mapping and tests unset."
     },
     {
       "id": "lmlm-web4hub",
@@ -51,7 +147,13 @@
       "target_path": ".",
       "test_commands": [],
       "enabled": false,
-      "verification": "repository listed by linked account; repository contents and write access not verified"
+      "workflow_files": [
+        "docker-publish.yml",
+        "jekyll-gh-pages.yml",
+        "static.yml"
+      ],
+      "branch_protection": "unverified_permission_403",
+      "verification": "Metadata, branches, workflows and push permission verified using web4hub connection; branch-protection API returned 403; source mapping and tests unset."
     },
     {
       "id": "neomindmodel",
@@ -62,7 +164,18 @@
       "target_path": ".",
       "test_commands": [],
       "enabled": false,
-      "verification": "repository listed by linked account; repository contents and write access not verified"
+      "workflow_files": [
+        "build.yml",
+        "generator-generic-ossf-slsa3-publish.yml",
+        "jekyll-gh-pages.yml",
+        "jekyll.yml",
+        "manual.yml",
+        "neomind-v2.yml",
+        "python-package-conda.yml",
+        "static.yml"
+      ],
+      "branch_protection": "unverified_permission_403",
+      "verification": "Metadata, branches, workflows and push permission verified using web4hub connection; branch-protection API returned 403; source mapping and tests unset."
     },
     {
       "id": "voltron",
@@ -73,10 +186,27 @@
       "target_path": ".",
       "test_commands": [],
       "enabled": false,
-      "verification": "repository listed by linked account; repository contents and write access not verified"
+      "workflow_files": [
+        "checkmarx-one.yml",
+        "checkmarx.yml",
+        "debricked.yml",
+        "ethicalcheck.yml",
+        "gh-pages.yml",
+        "jekyll-gh-pages.yml",
+        "manual.yml",
+        "neuralegion.yml",
+        "ossar.yml",
+        "python-app.yml",
+        "static.yml",
+        "summary.yml",
+        "validate-braneworld.yml",
+        "veracode.yml"
+      ],
+      "branch_protection": "unverified_permission_403",
+      "verification": "Metadata, branches, workflows and push permission verified using web4hub connection; branch-protection API returned 403; source mapping and tests unset."
     },
     {
-      "id": "auraxlsl",
+      "id": "auraxlsl-web4hub",
       "repository": "web4hub/Auraxlsl",
       "account": "web4hub",
       "base_branch": "main",
@@ -84,7 +214,50 @@
       "target_path": ".",
       "test_commands": [],
       "enabled": false,
-      "verification": "repository listed by linked account; repository contents and write access not verified"
+      "workflow_files": [],
+      "branch_protection": "unverified_permission_403",
+      "verification": "Metadata, branches and push permission verified using web4hub connection; .github/workflows path absent (404); branch-protection API returned 403; source mapping and tests unset."
+    },
+    {
+      "id": "web4-publisher",
+      "repository": "web4hub/web4-publisher",
+      "account": "web4hub",
+      "base_branch": "main",
+      "source_path": null,
+      "target_path": ".",
+      "test_commands": [],
+      "enabled": false,
+      "workflow_files": [
+        "action.yml",
+        "build.yml",
+        "ci.yml",
+        "end-2-end-Test.yml",
+        "features.yaml",
+        "gh-pages.yml",
+        "github-actions-demo.yml",
+        "github-pages.yml",
+        "jekyll-docker.yml",
+        "jekyll-gh-pages.yml",
+        "page.yml",
+        "upload-artifact.yml",
+        "webpack.yml",
+        "webpage.yml"
+      ],
+      "branch_protection": "unverified_permission_403",
+      "verification": "Metadata, branches, workflows and push permission verified using web4hub connection; branch-protection API returned 403; source mapping and tests unset."
+    },
+    {
+      "id": "godruntime",
+      "repository": "web4hub/GODruntime",
+      "account": "web4hub",
+      "base_branch": "main",
+      "source_path": null,
+      "target_path": ".",
+      "test_commands": [],
+      "enabled": false,
+      "workflow_files": [],
+      "branch_protection": "unverified_permission_403",
+      "verification": "Metadata and branches verified using web4hub connection; .github/workflows path absent (404); branch-protection API returned 403; source mapping and tests unset."
     }
   ]
 }
