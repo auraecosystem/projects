@@ -44,8 +44,12 @@ def deliver(project):
         auth = base64.b64encode(("x-access-token:" + TOKEN).encode()).decode()
         git_env = os.environ.copy()
         git_env["GIT_TERMINAL_PROMPT"] = "0"
-        clone = ["git", "-c", "http.extraheader=AUTHORIZATION: basic " + auth,
-                 "clone", "--depth", "1", "--branch", base, f"https://github.com/{repo}.git", str(work)]
+        # Keep credentials out of process arguments and Git's persisted config.
+        git_env["GIT_CONFIG_COUNT"] = "1"
+        git_env["GIT_CONFIG_KEY_0"] = "http.extraheader"
+        git_env["GIT_CONFIG_VALUE_0"] = "AUTHORIZATION: basic " + auth
+        clone = ["git", "clone", "--depth", "1", "--branch", base,
+                 f"https://github.com/{repo}.git", str(work)]
         run(clone, env=git_env)
         for command in commands:
             run(["bash", "-euo", "pipefail", "-c", command], cwd=source)
@@ -56,11 +60,14 @@ def deliver(project):
         for item in source.iterdir():
             if item.name == ".git":
                 continue
+            if item.is_symlink():
+                raise ValueError(f"refusing to copy source symlink: {item}")
             target = dest / item.name
+            if target.is_symlink():
+                raise ValueError(f"refusing to overwrite destination symlink: {target}")
             if item.is_dir():
-                if target.exists():
-                    shutil.rmtree(target)
-                shutil.copytree(item, target)
+                shutil.copytree(item, target, dirs_exist_ok=True,
+                                ignore=shutil.ignore_patterns(".git"))
             else:
                 shutil.copy2(item, target)
         run(["git", "checkout", "-b", branch], cwd=work)
