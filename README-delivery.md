@@ -5,34 +5,40 @@ This repository hosts the control plane for a conservative, test-gated project d
 ## Safety model
 
 - Only explicit entries in `registry/projects.json` can be dispatched.
-- Entries remain disabled until repository ownership/access, source mapping, destination branch, and test commands have been verified.
-- Tests run before a target branch is pushed.
-- Delivery creates a dedicated `automation/delivery-<project-id>` branch and opens a pull request.
+- Every destination entry starts disabled. An entry can be enabled only after its source mapping, destination path, reproducible tests and branch policy are reviewed.
+- Tests run before a destination delivery branch is pushed.
+- Delivery creates a unique `automation/delivery-<project-id>-<run-id>` branch and opens a pull request.
 - No force pushes, direct writes to base branches, automatic merges, or branch-protection bypasses.
-- The workflow has read-only `GITHUB_TOKEN` permissions. Cross-repository write access is supplied only by the environment secret `PROJECT_DISPATCH_TOKEN`.
-- Configure that secret as a fine-grained PAT limited to the exact target repositories, with Contents: read/write and Pull requests: read/write. Do not use a broad classic token.
+- The workflow's `GITHUB_TOKEN` is read-only. Cross-repository write access is supplied only by `PROJECT_DISPATCH_TOKEN` in the protected `project-delivery` environment.
 
-## Current verified inventory
+## Repository inventory
 
-The initial registry contains two repositories whose metadata, default branch, README, and push permission were verified through the connected `auraecosystem` account: `auraecosystem/lmlm` and `auraecosystem/Fadaka-blockchain`. They remain disabled because no source-directory mapping or test commands have been established.
+The registry now includes 12 project repositories across both connected accounts:
 
-Five projects surfaced in the `web4hub` repository listing, but authenticated content reads returned 404 and the linked account could not establish write access during this run. They are recorded as disabled candidates, not as writable destinations.
+- `auraecosystem`: `lmlm`, `Fadaka-blockchain`, `Fadakabitcoin-qt`, `web4-OS`, `auraxlsl`.
+- `web4hub`: `Lmlm`, `OmniSkel-AI`, `Neomindmodel`, `Voltron`, `Auraxlsl`, `web4-publisher`, `GODruntime`.
+
+For these entries, repository metadata, default branch, and repository push permission were checked using the matching connected account. Branch names and workflow files were also inspected where recorded in the registry. All 12 remain disabled: no source-directory-to-destination mapping or approved test commands have been configured.
+
+Branch-protection reads returned HTTP 403 for the inspected destination branches. That is an integration permission limitation, not evidence that branches are unprotected. The dispatcher therefore never attempts direct base-branch writes and requires a pull request for human review.
 
 ## Enable a project
 
-For each registry entry, first inspect the destination repository and establish:
-1. The correct repository and base branch.
-2. A source directory inside this control-plane checkout containing the intended project payload.
-3. A non-empty list of reproducible test commands that execute from that source directory.
-4. The exact destination path.
+For each registry entry, establish and review:
 
-Then set `source_path`, `target_path`, `test_commands`, and `enabled: true`. The dispatcher refuses enabled entries without a source directory or tests.
+1. The exact source directory inside this control-plane checkout.
+2. The destination repository and intended target path.
+3. The real test commands that run from the source directory.
+4. The destination default branch and branch-protection/ruleset requirements.
+5. That the token has the minimum required access to that exact repository.
 
-## Run
+Then set `source_path`, `target_path`, `test_commands`, and `enabled: true`. The dispatcher rejects enabled entries without a source directory or test commands.
 
-1. Add the fine-grained token as `PROJECT_DISPATCH_TOKEN` in GitHub Actions environment `project-delivery`.
-2. Review registry entries and branch protections.
-3. Run **Actions → Project delivery dispatcher → Run workflow**.
-4. Inspect each generated pull request and its checks. Merge manually only after review.
+## Credentials and run procedure
 
-The first run is intentionally a validation-only outcome while all registry entries remain disabled. This prevents the control plane from copying unrelated files into project repositories.
+1. Create a fine-grained token limited to the intended destination repositories, with Contents read/write and Pull requests read/write.
+2. Add it as `PROJECT_DISPATCH_TOKEN` in GitHub Actions environment `project-delivery`. Do not put credentials in the repository.
+3. Review the registry and run **Actions → Project delivery dispatcher → Run workflow**.
+4. Inspect generated pull requests and their checks. Merge manually only after review.
+
+The initial registry is intentionally non-dispatchable until the source mappings and tests are real. This prevents the control plane from copying unrelated files into project repositories.
